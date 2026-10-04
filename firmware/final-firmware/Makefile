@@ -8,6 +8,9 @@ build:
 clean:
 	cmake --build build --target clean
 
+flash:
+	cp ./build/pico_keyboard_events.uf2 /run/media/pranav/RPI-RP2/
+
 read_flash:
 	@set -eu; \
 	mkdir -p ../../experiments; \
@@ -15,3 +18,6 @@ read_flash:
 	sudo picotool save -r 0x10180000 0x10200000 -t bin "$$dump"; \
 	sudo chown "$$(id -u):$$(id -g)" "$$dump"; \
 	python3 ../../tools/decode_flash_log.py "$$dump"
+
+clean_flash:
+	sudo picotool erase -r 0x10180000 0x10200000
