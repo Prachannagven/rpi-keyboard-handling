@@ -27,6 +27,7 @@ exact report flow, callback behavior, and current protocol limits.
 | --- | --- |
 | `firmware/blinky/` | Independent LED-blink exercise for learning Pico SDK and CMake. It does not use USB HID. |
 | `firmware/final-firmware/` | Keyboard passthrough firmware and Core 1 observation path. |
+| `tools/decode_flash_log.py` | Turns a BOOTSEL flash dump into CSV and readable TXT with one command. |
 | `.gitignore` | Keeps generated `build/` directories out of Git. |
 
 Each firmware directory is its **own CMake project**. There is intentionally no

@@ -104,7 +104,7 @@ state in one complete report.
 | `src/key_events.h`, `src/key_events.c` | Define press, release, connect, and disconnect events and the nonblocking Core 0 to Core 1 `queue_t`. |
 | `src/key_history.h`, `src/key_history.c` | Core 1's 256-press RAM ring for later experiments; this ring is not persistent. |
 | `src/flash_log.h`, `src/flash_log.c` | Core 1's append-only flash recorder, page scan, and safe flash writes. |
-| `tools/decode_flash_log.py` | Converts a raw `picotool` flash dump into CSV. |
+| `../../tools/decode_flash_log.py` | Converts a raw `picotool` flash dump into matching CSV and readable TXT files. |
 
 ### Entry points and application functions
 
@@ -218,10 +218,13 @@ To extract it on Linux:
 
    ```sh
    picotool save -r 0x10180000 0x10200000 -t bin flash-log.bin
-   python3 tools/decode_flash_log.py flash-log.bin flash-log.csv
+   python3 ../../tools/decode_flash_log.py flash-log.bin
    ```
 
-`flash-log.csv` contains `page,slot,pico_ms,event,hid,modifiers`. Press and
+The Python command creates `flash-log.csv` and `flash-log.txt` beside
+`flash-log.bin`. The CSV contains `page,slot,pico_ms,event,hid,modifiers`. The
+TXT approximates typed text using a US keyboard layout; shortcuts are shown
+as tags because their effect depends on the laptop application. Press and
 release events are distinct, and modifier usages `0xE0` through `0xE7` are
 included. `pico_ms` restarts at zero on each boot; page numbers retain capture
 order across boots. Keep the `.bin` backup until you are happy with the CSV.
