@@ -2,6 +2,11 @@
 
 #define DELAY_TIME 1000
 
+/**
+  * @brief  Configure the Pico's onboard LED as an output and blink it forever.
+  * @param  None.
+  * @retval Does not return; the LED loop runs until the board resets.
+  */
 int main(void) {
     const uint led_pin = PICO_DEFAULT_LED_PIN;
 

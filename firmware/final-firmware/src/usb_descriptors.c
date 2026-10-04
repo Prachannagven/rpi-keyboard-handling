@@ -12,10 +12,21 @@ static tusb_desc_device_t const device = {
     .bNumConfigurations = 1,
 };
 
+/**
+  * @brief  Supply the laptop-facing USB device descriptor to TinyUSB.
+  * @param  None.
+  * @retval Pointer to the static device descriptor.
+  * @note   Called during native USB enumeration on Core 0.
+  */
 uint8_t const *tud_descriptor_device_cb(void) { return (uint8_t const *)&device; }
 
 static uint8_t const hid_report[] = {TUD_HID_REPORT_DESC_KEYBOARD()};
 
+/**
+  * @brief  Describe the native USB HID interface as a boot keyboard.
+  * @param  instance: TinyUSB HID device interface index; only index zero exists.
+  * @retval Pointer to the static keyboard report descriptor.
+  */
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance) {
     (void)instance;
     return hid_report;
@@ -28,6 +39,13 @@ static uint8_t const configuration[] = {
                        0x83, CFG_TUD_HID_EP_BUFSIZE, 1),
 };
 
+/**
+  * @brief  Supply the composite CDC plus HID configuration descriptor.
+  * @param  index: Requested configuration index; only index zero is configured.
+  * @retval Pointer to the static configuration descriptor.
+  * @note   The descriptor defines two CDC interfaces and one keyboard HID
+  *         interface on the Pico's native USB peripheral.
+  */
 uint8_t const *tud_descriptor_configuration_cb(uint8_t index) {
     (void)index;
     return configuration;
@@ -39,6 +57,13 @@ static char const *const strings[] = {
 };
 static uint16_t string_buffer[32];
 
+/**
+  * @brief  Supply a USB language or UTF-16 string descriptor.
+  * @param  index: String index requested by the laptop; zero means language ID.
+  * @param  langid: Requested language ID; currently unused.
+  * @retval Pointer to the static string buffer, or NULL for an unknown index.
+  * @note   TinyUSB consumes the buffer during native USB enumeration on Core 0.
+  */
 uint16_t const *tud_descriptor_string_cb(uint8_t index, uint16_t langid) {
     (void)langid;
     if (index == 0) {

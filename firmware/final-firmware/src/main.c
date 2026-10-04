@@ -12,6 +12,12 @@
 static volatile key_event_t last_observed_event;
 static volatile bool observed_connected;
 
+/**
+  * @brief  Receive observations on Core 1 for future analysis.
+  * @param  None.
+  * @retval Does not return; it waits for events in a permanent loop.
+  * @note   Currently saves the latest event and connection state for a debugger.
+  */
 static void analysis_core1_main(void) {
     key_event_t event;
     while (true) {
@@ -22,6 +28,13 @@ static void analysis_core1_main(void) {
     }
 }
 
+/**
+  * @brief  Initialize clocks, cores, and both USB stacks, then run Core 0.
+  * @param  None.
+  * @retval Does not return during normal operation.
+  * @note   Services the PIO USB host, native USB device, HID forwarding, and
+  *         optional CDC status output in each iteration.
+  */
 int main(void) {
     // PIO USB needs a system clock divisible by 12 MHz.
     set_sys_clock_khz(120000, true);

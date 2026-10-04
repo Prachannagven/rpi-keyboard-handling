@@ -46,6 +46,47 @@ events; a disappearance creates a release event. Modifier-bit changes become
 events with HID usages `0xE0` through `0xE7`. The analysis events do **not**
 control the passthrough, so dropping an analysis event cannot block USB.
 
+### Trace of one A-key press
+
+1. The keyboard sends USB signaling on D+/D- to GP10/GP11 after the PIO host
+   polls its HID interrupt endpoint. Pico-PIO-USB handles the electrical USB
+   signaling. TinyUSB's PIO host controller and HID host layer deliver the
+   resulting input report to the application.
+2. The Core 0 main loop calls `usb_host_task()`, which calls `tuh_task()`.
+   TinyUSB invokes `tuh_hid_report_received_cb()` for the selected keyboard.
+   For an unshifted A press, the report contains keycode `0x04` in one of its
+   six key slots; the modifier byte is zero.
+3. The callback checks that this is an eight-byte boot-keyboard report. If it
+   differs from `previous`, it calls `keyboard_bridge_receive()`. That function
+   copies the **whole** report into the Core 0 outgoing ring and saves it as
+   `current` for HID GET_REPORT requests.
+4. The callback calls `publish_differences()`. Its `was_down()` checks show
+   that `0x04` was absent from the previous report, so `key_events_publish()`
+   tries to put a `KEY_EVENT_PRESSED` observation into the inter-core queue.
+   The callback then copies the new report to `previous` and calls
+   `tuh_hid_receive_report()` to request another keyboard report. It never
+   waits for the queue or the laptop.
+5. Back in Core 0's main loop, `tud_task()` services the native USB device.
+   `keyboard_bridge_task()` checks `tud_hid_ready()` and calls
+   `tud_hid_keyboard_report()` with the report's modifier byte and six key
+   slots. TinyUSB sends that HID state over the Pico's Micro-USB connection.
+   The laptop's keyboard driver interprets `0x04` as the A key; its configured
+   keyboard layout determines which character an application receives.
+6. Independently, `analysis_core1_main()` wakes from `key_events_wait()` and
+   stores the press observation. No predictor is run yet. If the keyboard
+   repeats the same held-key report, the callback sees no state change, so it
+   queues no additional observation or laptop-bound report.
+7. When A is released, the keyboard reports an empty key slot. The same host
+   callback queues the new complete state for the laptop and publishes a
+   `KEY_EVENT_RELEASED` observation for Core 1. The laptop sees the key-up.
+
+For Shift+A, the report carries the Left Shift modifier bit **and** keycode
+`0x04`; the native USB HID report preserves both. For Ctrl+Arrow, it preserves
+Ctrl's modifier bit and the arrow keycode in the same way. If both change in
+one physical report, the current analysis code publishes non-modifier key
+transitions before modifier transitions; the laptop receives their combined
+state in one complete report.
+
 ## Files and responsibilities
 
 | File | What it contains |
