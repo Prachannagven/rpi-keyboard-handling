@@ -106,7 +106,9 @@ behavior on physical hardware.
 
 ## Planned progression
 
-The observation queue is ready for Core 1 analysis. Later steps can count key
+Core 1 now records HID transitions in a reserved 512 KiB flash area. See the
+[flash extraction steps](firmware/final-firmware/README.md#persistent-flash-log-and-bootsel-extraction)
+for BOOTSEL commands and CSV decoding. Later steps can count key
 presses and add predictors there, without moving USB host or device work off
 Core 0. The current firmware contains no frequency tables, predictor, or
 accuracy measurement.

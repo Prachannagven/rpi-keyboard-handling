@@ -3,8 +3,8 @@
 This is the main RP2040 firmware. A physical keyboard is attached to a PIO USB
 host on GP10/GP11. The Pico presents itself to the laptop as a native USB HID
 keyboard, with an additional CDC serial interface for connection messages.
-Core 0 owns the complete passthrough. Core 1 receives observations for future
-analysis; no predictor is implemented yet.
+Core 0 owns the complete passthrough. Core 1 receives observations and records
+them in a reserved flash area; no predictor is implemented yet.
 
 ## Architecture and ownership
 
@@ -13,7 +13,7 @@ Physical keyboard
   -> GP10/GP11 PIO USB -> TinyUSB host (root-hub port 1)
   -> Core 0 HID report callback
        |-> bounded report ring -> native USB HID device -> laptop keyboard input
-       |-> press/release/status events -> queue_t -> Core 1 observation loop
+       |-> press/release/status events -> queue_t -> Core 1 flash log
   -> native USB CDC device (root-hub port 0) -> laptop status terminal
 ```
 
@@ -23,8 +23,8 @@ handles a device event. Both callback families therefore run on Core 0. Core 0
 also owns the previous keyboard report, the outgoing report ring, and CDC
 output. It never waits for Core 1 to accept an observation.
 
-**Core 1** waits on the Pico SDK `queue_t`. It currently keeps only the latest
-event and connected state in debugger-visible variables. It does not touch
+**Core 1** consumes the Pico SDK `queue_t`, retains the latest 256 presses in
+RAM, and appends events to the reserved flash log. It does not touch
 either USB stack or the outgoing keyboard reports. The two cores do not share
 a mutable predictor table.
 
@@ -72,8 +72,10 @@ control the passthrough, so dropping an analysis event cannot block USB.
    slots. TinyUSB sends that HID state over the Pico's Micro-USB connection.
    The laptop's keyboard driver interprets `0x04` as the A key; its configured
    keyboard layout determines which character an application receives.
-6. Independently, `analysis_core1_main()` wakes from `key_events_wait()` and
-   stores the press observation. No predictor is run yet. If the keyboard
+6. Independently, `analysis_core1_main()` removes the event from `queue_t`,
+   retains the press in RAM, and stages an eight-byte flash record. A full
+   page or one second of inactivity causes a flash write. No predictor is run
+   yet. If the keyboard
    repeats the same held-key report, the callback sees no state change, so it
    queues no additional observation or laptop-bound report.
 7. When A is released, the keyboard reports an empty key slot. The same host
@@ -96,17 +98,20 @@ state in one complete report.
 | `Makefile` | Small convenience wrapper around CMake `build` and `clean` commands. |
 | `src/tusb_config.h` | Enables the TinyUSB PIO host, native device, CDC, and HID classes; sets endpoint and host buffer sizes. |
 | `src/usb_descriptors.c` | Describes the laptop-facing composite USB device: one CDC interface pair plus one boot-keyboard HID interface. |
-| `src/main.c` | Sets the 120 MHz clock, initializes the inter-core queue, launches Core 1, initializes both USB stacks, and repeatedly services host, device, HID forwarding, and CDC status. |
+| `src/main.c` | Sets the 120 MHz clock, initializes the inter-core queue and flash lockout, launches Core 1, initializes both USB stacks, and services passthrough and CDC status. |
 | `src/usb_host.h`, `src/usb_host.c` | Configure PIO USB on GP10/GP11, handle keyboard enumeration and input reports, compare reports for observation events, and handle physical disconnects. |
 | `src/keyboard_bridge.h`, `src/keyboard_bridge.c` | Buffer complete reports for the laptop-facing HID endpoint, send them when TinyUSB is ready, and answer device HID callbacks. |
 | `src/key_events.h`, `src/key_events.c` | Define press, release, connect, and disconnect events and the nonblocking Core 0 to Core 1 `queue_t`. |
+| `src/key_history.h`, `src/key_history.c` | Core 1's 256-press RAM ring for later experiments; this ring is not persistent. |
+| `src/flash_log.h`, `src/flash_log.c` | Core 1's append-only flash recorder, page scan, and safe flash writes. |
+| `tools/decode_flash_log.py` | Converts a raw `picotool` flash dump into CSV. |
 
 ### Entry points and application functions
 
 | Function | Core | Role |
 | --- | --- | --- |
 | `main()` | 0 | Starts the system and repeatedly calls `usb_host_task()`, `tud_task()`, and `keyboard_bridge_task()`. |
-| `analysis_core1_main()` | 1 | Waits for events and records the latest event and connection state for debugger inspection. |
+| `analysis_core1_main()` | 1 | Consumes events, updates RAM history, and stages records for flash. |
 | `usb_host_init()` | 0 | Configures PIO USB with D+ on GP10 and initializes TinyUSB host port 1. |
 | `usb_host_task()` | 0 | Calls `tuh_task()`; host callbacks run during this call. |
 | `usb_host_keyboard_connected()` / `usb_host_take_status_change()` | 0 | Let the main loop emit connection messages over CDC. |
@@ -117,6 +122,12 @@ state in one complete report.
 | `key_events_publish()` | 0 | Attempts a nonblocking enqueue and increments a dropped-event counter if full. |
 | `key_events_wait()` | 1 | Blocks until the next analysis event is available. |
 | `key_events_try_get()` / `key_events_take_dropped()` | Available helpers | Nonblocking dequeue and atomic retrieval of the queue-overflow count; neither is currently used by the observation loop. |
+
+`flash_log_init()` scans existing pages at startup. `flash_log_record()` stages
+an eight-byte record; `flash_log_flush_if_due()` writes a 256-byte page after
+one second of inactivity. `flash_safe_execute()` temporarily locks out Core 0
+while Core 1 programs a page. That brief pause can affect USB timing, so the
+hardware behavior must be checked during typing.
 
 `was_down()` and `publish_differences()` in `usb_host.c` are private helpers.
 They compare the current and previous reports and publish transitions. The
@@ -179,6 +190,56 @@ keyboard available during testing. A successful build checks compilation and
 linking only; this USB path still needs validation on a physical Pico and
 keyboard.
 
+## Persistent flash log and BOOTSEL extraction
+
+This implementation targets the **original Raspberry Pi Pico with 2 MiB of
+flash**. CMake limits the firmware image to the first 1.5 MiB. The final
+512 KiB, flash offset `0x180000` to `0x1FFFFF` (XIP addresses `0x10180000` to
+`0x101FFFFF`), holds log data. No extra hardware or wiring is required beyond
+the existing keyboard setup. **Do not use this image on a different flash
+layout without updating both the linker reservation and log offsets.**
+
+Core 1 stages at most 30 events in RAM, then programs one 256-byte page. It
+also writes a partial page after one second without new events and immediately
+after a keyboard disconnect. Each page has a 16-byte header, checksum, and up
+to 30 eight-byte records. A record contains milliseconds since boot, HID code,
+modifier byte, event kind, and a marker. The capacity is **61,440 events**;
+press and release usually use two records per physical key. On reboot the
+firmware scans used pages and continues at the first erased page. It never
+erases during capture and stops at full capacity. CDC prints `Flash log full;
+recording stopped` if a terminal is connected. This log is append-only.
+
+To extract it on Linux:
+
+1. Stop typing and wait at least **two seconds** so the RAM page is committed.
+2. Unplug the Pico's Micro-USB cable. Hold **BOOTSEL** while reconnecting it.
+   `RPI-RP2` appears. The keyboard passthrough stops in BOOTSEL mode.
+3. From `firmware/final-firmware`, run:
+
+   ```sh
+   picotool save -r 0x10180000 0x10200000 -t bin flash-log.bin
+   python3 tools/decode_flash_log.py flash-log.bin flash-log.csv
+   ```
+
+`flash-log.csv` contains `page,slot,pico_ms,event,hid,modifiers`. Press and
+release events are distinct, and modifier usages `0xE0` through `0xE7` are
+included. `pico_ms` restarts at zero on each boot; page numbers retain capture
+order across boots. Keep the `.bin` backup until you are happy with the CSV.
+
+When you have backed up the data and want a fresh log, **explicitly erase only
+the reserved data range** while still in BOOTSEL mode:
+
+```sh
+picotool erase -r 0x10180000 0x10200000
+```
+
+Do not use `picotool erase -a`: that erases the firmware too. Reconnect without
+BOOTSEL to run the firmware again. Copying a new UF2 normally programs the
+firmware area and does not erase this reserved range; avoid whole-chip erase
+tools if you want to retain the log. The `RPI-RP2` volume itself does not show
+`flash-log.csv` because it is a BOOTSEL programming interface, not a writable
+general-purpose filesystem.
+
 The `Makefile` provides `make` (configure and build) and `make clean` (remove
 compiled outputs from an existing build). For direct CMake use, `-S` selects
 this source directory, `-B` selects generated build files, and `-DPICO_BOARD=pico`
@@ -199,7 +260,12 @@ selects the original RP2040 Pico. `build/` is generated and ignored by Git.
   disconnect, an empty report releases keys at the laptop.
 - The 64-event inter-core queue is also nonblocking for Core 0. Overflow drops
   observations and increments an atomic counter; the current Core 1 loop does
-  not display that counter. This does not change HID forwarding.
+  not display that counter. Flash writes briefly stop Core 0 and may affect
+  keyboard passthrough timing. This needs hardware validation.
+- Events still in the 30-record RAM page can be lost if power is removed before
+  the one-second flush. An unexpected power loss during page programming may
+  leave one invalid page; the decoder warns and skips that page. Once full,
+  new events are discarded until you explicitly erase the log.
 - CDC connection messages represent the latest connection state. Opening the
   status terminal after several transitions does not replay each old message.
 

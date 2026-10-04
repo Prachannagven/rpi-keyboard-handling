@@ -79,12 +79,14 @@ static void publish_differences(hid_keyboard_report_t const *current) {
     for (unsigned i = 0; i < 6; ++i) {
         uint8_t code = current->keycode[i];
         if (code > 3 && !was_down(&previous, code))
-            key_events_publish((key_event_t){KEY_EVENT_PRESSED, code, current->modifier});
+            key_events_publish((key_event_t){.kind = KEY_EVENT_PRESSED,
+                                             .keycode = code, .modifiers = current->modifier});
     }
     for (unsigned i = 0; i < 6; ++i) {
         uint8_t code = previous.keycode[i];
         if (code > 3 && !was_down(current, code))
-            key_events_publish((key_event_t){KEY_EVENT_RELEASED, code, current->modifier});
+            key_events_publish((key_event_t){.kind = KEY_EVENT_RELEASED,
+                                             .keycode = code, .modifiers = current->modifier});
     }
     // HID modifiers occupy eight separate bits, representing usages E0-E7.
     uint8_t changed = previous.modifier ^ current->modifier;
@@ -92,8 +94,8 @@ static void publish_differences(hid_keyboard_report_t const *current) {
         uint8_t mask = (uint8_t)(1u << bit);
         if (changed & mask) {
             key_events_publish((key_event_t){
-                current->modifier & mask ? KEY_EVENT_PRESSED : KEY_EVENT_RELEASED,
-                (uint8_t)(0xE0u + bit), current->modifier});
+                .kind = current->modifier & mask ? KEY_EVENT_PRESSED : KEY_EVENT_RELEASED,
+                .keycode = (uint8_t)(0xE0u + bit), .modifiers = current->modifier});
         }
     }
 }

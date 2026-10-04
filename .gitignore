@@ -1,2 +1,5 @@
 /build/
 **/build/
+**/__pycache__/
+flash-log.bin
+flash-log.csv

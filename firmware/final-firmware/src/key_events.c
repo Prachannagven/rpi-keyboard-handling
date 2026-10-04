@@ -1,6 +1,7 @@
 #include "key_events.h"
 
 #include "pico/util/queue.h"
+#include "pico/time.h"
 
 static queue_t event_queue;
 static uint32_t dropped_events;
@@ -22,6 +23,7 @@ void key_events_init(void) {
   * @note   Called by the TinyUSB host callbacks on Core 0.
   */
 void key_events_publish(key_event_t event) {
+    event.timestamp_ms = to_ms_since_boot(get_absolute_time());
     if (!queue_try_add(&event_queue, &event)) {
         // An atomic scalar makes the loss visible without slowing the host task.
         __atomic_fetch_add(&dropped_events, 1, __ATOMIC_RELAXED);

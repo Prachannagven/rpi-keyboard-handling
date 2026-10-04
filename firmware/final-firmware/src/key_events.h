@@ -14,6 +14,7 @@ typedef struct {
     key_event_kind_t kind;
     uint8_t keycode;
     uint8_t modifiers;
+    uint32_t timestamp_ms;
 } key_event_t;
 
 /**
