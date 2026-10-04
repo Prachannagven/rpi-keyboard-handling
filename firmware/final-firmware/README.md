@@ -217,12 +217,15 @@ To extract it on Linux:
 3. From `firmware/final-firmware`, run:
 
    ```sh
-   picotool save -r 0x10180000 0x10200000 -t bin flash-log.bin
-   python3 ../../tools/decode_flash_log.py flash-log.bin
+   make read_flash
    ```
 
-The Python command creates `flash-log.csv` and `flash-log.txt` beside
-`flash-log.bin`. The CSV contains `page,slot,pico_ms,event,hid,modifiers`. The
+The Make target saves a timestamped dump at read time in the repository's
+`experiments/` directory, then creates matching `.csv` and `.txt` files there.
+For example, `flash-log-2026-10-05_14-30-00.bin` produces
+`flash-log-2026-10-05_14-30-00.csv` and `.txt`. It uses `sudo` for `picotool`
+because this setup needs elevated USB access, then returns ownership of the
+dump to your user. The CSV contains `page,slot,pico_ms,event,hid,modifiers`. The
 TXT approximates typed text using a US keyboard layout; shortcuts are shown
 as tags because their effect depends on the laptop application. Press and
 release events are distinct, and modifier usages `0xE0` through `0xE7` are
