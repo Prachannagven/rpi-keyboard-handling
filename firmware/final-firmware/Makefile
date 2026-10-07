@@ -5,6 +5,7 @@ all: build
 build:
 	cmake -S . -B build -DPICO_BOARD=pico
 	cmake --build build
+	mv ./build/compile_commands.json .
 clean:
 	cmake --build build --target clean
 

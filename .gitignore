@@ -4,3 +4,4 @@
 flash-log.bin
 flash-log.csv
 experiments/
+*-backups/
