@@ -11,5 +11,5 @@ flash-log.csv
 experiments/
 
 # KiCAD Lock files
-*.kicad_pro.lck 
+*.kicad*.lck 
 *-backups/

@@ -9564,7 +9564,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "pranavs-footprints:Robu_1835443_4_Pin_SPST_Switch"
 			(at 220.98 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -9587,6 +9587,17 @@
 			)
 		)
 		(property "Description" "MEC 5E single pole normally-open tactile switch"
+			(at 220.98 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" ""
 			(at 220.98 76.2 0)
 			(hide yes)
 			(show_name no)
