@@ -1,7 +1,15 @@
+# Build outputs
 /build/
 **/build/
 **/__pycache__/
+
+# Flash read from the rpi
 flash-log.bin
 flash-log.csv
+
+# Experiments Folder
 experiments/
+
+# KiCAD Lock files
+*.kicad_pro.lck 
 *-backups/
