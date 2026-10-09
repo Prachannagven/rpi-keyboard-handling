@@ -81,7 +81,12 @@
           "width": 0.25
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|125190000|80100000|cf655a62-9cc8-4531-b28a-c768e4972ab6|00000000-0000-0000-0000-000000000000",
+          "manually updated silkscreen"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -251,8 +256,8 @@
           "drill": 0.0
         },
         {
-          "diameter": 0.5588,
-          "drill": 0.254
+          "diameter": 0.654,
+          "drill": 0.35
         }
       ],
       "zones_allow_external_fillets": false
@@ -264,7 +269,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "v1.2"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -629,6 +634,10 @@
       {
         "netclass": "USB",
         "pattern": "/PIO*"
+      },
+      {
+        "netclass": "BOOT",
+        "pattern": "QSPI_SS"
       }
     ]
   },
@@ -636,11 +645,11 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "../outputs/v1.1/",
       "specctra_dsn": "",
       "vrml": ""
     },
-    "page_layout_descr_file": ""
+    "page_layout_descr_file": "kicad-embed://main_template.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -748,7 +757,7 @@
     "meta": {
       "version": 1
     },
-    "page_layout_descr_file": "",
+    "page_layout_descr_file": "kicad-embed://main_template.kicad_wks",
     "plot_directory": "",
     "reuse_designators": true,
     "subpart_first_id": 65,
@@ -760,7 +769,7 @@
         "uuid": "815fc232-0371-461e-ad50-e4edde2aef10"
       }
     ],
-    "used_designators": "TP3-5,TP9-10,R4-11,SW1,D1-2,C1-16,Y1,#PWR1-28,#PWR32-33,#PWR53-54,U1-3,J1-4",
+    "used_designators": "TP3-5,TP9-10,R4-12,SW1,D1-2,C1-16,Y1,#PWR1-29,#PWR32-34,#PWR53-54,U1-3,J1-4",
     "variants": []
   },
   "sheets": [

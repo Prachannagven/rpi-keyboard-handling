@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "815fc232-0371-461e-ad50-e4edde2aef10")
 	(paper "A4")
+	(title_block
+		(title "RPI Keyboard Interfacing Device")
+		(date "2026-10-08")
+		(rev "v1.2")
+		(company "Pranav's Personal Projects")
+		(comment 1 "v1.0 - Initial schematic pulled directly from RPI minimal")
+		(comment 2 "v1.1 - Redid schematic to improve neatness and ensure correctness")
+		(comment 3 "v1.2 - Updated button footprint and moved R4 to ensure appropriate pulldown")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
@@ -5065,8 +5074,8 @@
 		(uuid "bbfa6162-ceeb-44e6-9411-f820e78a7f0a")
 	)
 	(rectangle
-		(start 121.92 167.64)
-		(end 175.26 198.12)
+		(start 231.14 106.68)
+		(end 284.48 137.16)
 		(stroke
 			(width 0)
 			(type dash)
@@ -5243,7 +5252,7 @@
 	)
 	(text "SWD Touch Points"
 		(exclude_from_sim no)
-		(at 133.985 170.815 0)
+		(at 243.205 109.855 0)
 		(effects
 			(font
 				(size 1.54 1.54)
@@ -5319,12 +5328,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7f5fa776-5ea5-402e-bf7e-524980663ed6")
-	)
-	(junction
-		(at 210.82 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "86cc01a6-edfb-4397-a237-92830fbce7d0")
 	)
 	(junction
 		(at 55.88 76.2)
@@ -5410,6 +5413,12 @@
 		(color 0 0 0 0)
 		(uuid "e659d6b2-7839-4190-94d7-5c1a60a90a63")
 	)
+	(junction
+		(at 210.82 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f8c0934d-37d7-4bcc-ae55-2d5dbb42ad1e")
+	)
 	(wire
 		(pts
 			(xy 17.78 45.72) (xy 20.32 45.72)
@@ -5422,7 +5431,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 73.66) (xy 147.32 73.66)
+			(xy 137.16 73.66) (xy 139.7 73.66)
 		)
 		(stroke
 			(width 0)
@@ -5452,13 +5461,13 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 73.66) (xy 248.92 73.66)
+			(xy 210.82 86.36) (xy 210.82 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0aec7c50-f079-4191-aeaa-cb69b2b6d773")
+		(uuid "0ae8c85a-d8da-4b04-9cdd-077802f41bd5")
 	)
 	(wire
 		(pts
@@ -5609,6 +5618,16 @@
 			(type default)
 		)
 		(uuid "1d8aa160-bd4f-4566-8f77-86991387d751")
+	)
+	(wire
+		(pts
+			(xy 25.4 104.14) (xy 43.18 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20f49084-817a-4738-8935-a69cc12a4e60")
 	)
 	(wire
 		(pts
@@ -5862,7 +5881,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 76.2) (xy 215.9 76.2)
+			(xy 210.82 76.2) (xy 220.98 76.2)
 		)
 		(stroke
 			(width 0)
@@ -5962,7 +5981,7 @@
 	)
 	(wire
 		(pts
-			(xy 155.575 187.96) (xy 155.575 182.88)
+			(xy 264.795 127) (xy 264.795 121.92)
 		)
 		(stroke
 			(width 0)
@@ -5982,7 +6001,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 187.96) (xy 155.575 187.96)
+			(xy 271.78 127) (xy 264.795 127)
 		)
 		(stroke
 			(width 0)
@@ -6092,7 +6111,17 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 182.88) (xy 162.56 187.96)
+			(xy 33.02 96.52) (xy 43.18 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "795d64e6-facb-409a-a835-aae925304fce")
+	)
+	(wire
+		(pts
+			(xy 271.78 121.92) (xy 271.78 127)
 		)
 		(stroke
 			(width 0)
@@ -6152,7 +6181,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 73.66) (xy 215.9 73.66)
+			(xy 210.82 73.66) (xy 220.98 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6179,6 +6208,16 @@
 			(type default)
 		)
 		(uuid "85c892b9-5e9d-4a08-a1a4-85005a8465ce")
+	)
+	(wire
+		(pts
+			(xy 33.02 99.06) (xy 33.02 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86c083c8-c70f-4462-81c2-62758c3b2d39")
 	)
 	(wire
 		(pts
@@ -6222,7 +6261,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 185.42) (xy 146.05 182.88)
+			(xy 255.27 124.46) (xy 255.27 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6269,16 +6308,6 @@
 			(type default)
 		)
 		(uuid "95f983dc-4a86-4ab0-a3e7-d532154948d0")
-	)
-	(wire
-		(pts
-			(xy 210.82 81.28) (xy 210.82 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97470401-a93a-41b4-89d7-ddb6b3ae315c")
 	)
 	(wire
 		(pts
@@ -6462,6 +6491,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 73.66) (xy 147.32 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b04ff8d9-7184-42f9-90d5-ba7a02e688d0")
+	)
+	(wire
+		(pts
 			(xy 254 76.2) (xy 259.08 76.2)
 		)
 		(stroke
@@ -6492,6 +6531,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 99.06) (xy 25.4 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3b881e8-74a9-40b8-be6b-52a3c8517cc6")
+	)
+	(wire
+		(pts
 			(xy 185.42 68.58) (xy 185.42 76.2)
 		)
 		(stroke
@@ -6502,7 +6551,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 182.88) (xy 140.97 182.88)
+			(xy 245.11 121.92) (xy 250.19 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6582,7 +6631,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 185.42) (xy 135.89 185.42)
+			(xy 255.27 124.46) (xy 245.11 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6622,7 +6671,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 73.66) (xy 236.22 73.66)
+			(xy 231.14 73.66) (xy 248.92 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6642,7 +6691,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 182.88) (xy 151.13 187.96)
+			(xy 260.35 121.92) (xy 260.35 127)
 		)
 		(stroke
 			(width 0)
@@ -6802,6 +6851,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 78.74) (xy 210.82 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6748af7-eecb-42a3-ac5d-9624e7ebe3b2")
+	)
+	(wire
+		(pts
 			(xy 134.62 27.94) (xy 144.78 27.94)
 		)
 		(stroke
@@ -6870,7 +6929,7 @@
 	)
 	(global_label "SWDIO"
 		(shape input)
-		(at 135.89 182.88 180)
+		(at 245.11 121.92 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6880,7 +6939,7 @@
 		)
 		(uuid "14845adf-15cb-4953-9392-a98e36b58622")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127.0386 182.88 0)
+			(at 236.2586 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7182,7 +7241,7 @@
 	)
 	(global_label "SWDCLK"
 		(shape input)
-		(at 135.89 185.42 180)
+		(at 245.11 124.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7192,7 +7251,7 @@
 		)
 		(uuid "87132b93-6ca4-4c36-bb5d-596c8ca684eb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 125.4058 185.42 0)
+			(at 234.6258 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7422,7 +7481,7 @@
 	)
 	(global_label "QSPI_SS"
 		(shape input)
-		(at 226.06 76.2 0)
+		(at 231.14 76.2 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7432,7 +7491,7 @@
 		)
 		(uuid "e4a53d1d-9533-4402-b87f-2f2b69039753")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.8466 76.2 0)
+			(at 241.9266 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7687,6 +7746,83 @@
 			(project "keyboard-interfacing-device"
 				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
 					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RPI - Power:GND")
+		(at 33.02 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "038d8a9b-a263-493d-8b0b-09252b49abe4")
+		(property "Reference" "#PWR034"
+			(at 33.02 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 33.02 102.997 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 33.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "423f7596-80e1-4c60-9a38-3557a335e6a0")
+		)
+		(instances
+			(project "keyboard-interfacing-device"
+				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -8017,7 +8153,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 140.97 182.88 0)
+		(at 250.19 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8027,7 +8163,7 @@
 		(dnp no)
 		(uuid "0c82198c-4c8d-4f8b-9958-00188a8deb14")
 		(property "Reference" "TP3"
-			(at 139.7 177.8 0)
+			(at 248.92 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8038,7 +8174,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 143.51 180.8479 0)
+			(at 252.73 119.8879 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8050,7 +8186,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
-			(at 146.05 182.88 0)
+			(at 255.27 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8061,7 +8197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 182.88 0)
+			(at 255.27 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8072,7 +8208,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 140.97 182.88 0)
+			(at 250.19 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8284,6 +8420,83 @@
 			(project "keyboard-interfacing-device"
 				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
 					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 25.4 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1413b7c7-8870-48c8-95e2-01c750acbc13")
+		(property "Reference" "#PWR029"
+			(at 25.4 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 25.4 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 25.4 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eba1af44-58e7-469a-b284-b0991db6c80e")
+		)
+		(instances
+			(project "keyboard-interfacing-device"
+				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -9091,7 +9304,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Resistors | Chip | M1005/RP-019A1P-4Z6ZWY")
-		(at 238.76 73.66 270)
+		(at 210.82 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9101,7 +9314,7 @@
 		(dnp no)
 		(uuid "35c75f17-f58f-4ba1-95fc-2a313f47eb17")
 		(property "Reference" "R4"
-			(at 237.49 71.755 90)
+			(at 208.915 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9112,7 +9325,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 237.49 75.565 90)
+			(at 212.725 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9123,7 +9336,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 238.76 73.66 0)
+			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9134,7 +9347,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Resistors\\Chip\\M1005\\YAGEO_RC0402FR-07.autogen\\datasheets"
-			(at 238.76 73.66 0)
+			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9145,7 +9358,7 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
-			(at 238.76 73.66 0)
+			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9156,7 +9369,7 @@
 			)
 		)
 		(property "Robu SKU" "R135662"
-			(at 238.76 73.66 0)
+			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9534,7 +9747,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_MEC_5E")
-		(at 220.98 76.2 0)
+		(at 226.06 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9545,7 +9758,7 @@
 		(fields_autoplaced yes)
 		(uuid "4291ca8d-2a6b-402e-9ca4-740a4c170709")
 		(property "Reference" "SW1"
-			(at 220.98 66.04 0)
+			(at 226.06 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9555,7 +9768,7 @@
 			)
 		)
 		(property "Value" "SW_MEC_5E"
-			(at 220.98 68.58 0)
+			(at 226.06 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9565,7 +9778,7 @@
 			)
 		)
 		(property "Footprint" "pranavs-footprints:Robu_1835443_4_Pin_SPST_Switch"
-			(at 220.98 68.58 0)
+			(at 226.06 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9576,7 +9789,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.apem.com/medias/download/MEC_switches_serie_MULTIMEC5E.pdf"
-			(at 220.98 68.58 0)
+			(at 226.06 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9587,7 +9800,7 @@
 			)
 		)
 		(property "Description" "MEC 5E single pole normally-open tactile switch"
-			(at 220.98 76.2 0)
+			(at 226.06 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9598,7 +9811,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 220.98 76.2 0)
+			(at 226.06 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9631,7 +9844,7 @@
 	)
 	(symbol
 		(lib_id "power:+1V8")
-		(at 162.56 182.88 0)
+		(at 271.78 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9642,7 +9855,7 @@
 		(fields_autoplaced yes)
 		(uuid "46fdcff9-3b3d-4aa6-b591-0804c0943be7")
 		(property "Reference" "#PWR054"
-			(at 162.56 186.69 0)
+			(at 271.78 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9653,7 +9866,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 162.56 177.8 0)
+			(at 271.78 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9663,7 +9876,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 162.56 182.88 0)
+			(at 271.78 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9674,7 +9887,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 182.88 0)
+			(at 271.78 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9685,7 +9898,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+1V8\""
-			(at 162.56 182.88 0)
+			(at 271.78 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9696,7 +9909,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 162.56 182.88 0)
+			(at 271.78 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9898,7 +10111,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 151.13 187.96 0)
+		(at 260.35 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9908,7 +10121,7 @@
 		(dnp no)
 		(uuid "511285a3-356d-4e81-bb66-44bece8f3043")
 		(property "Reference" "#PWR053"
-			(at 151.13 194.31 0)
+			(at 260.35 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9919,7 +10132,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 151.13 191.77 0)
+			(at 260.35 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9929,7 +10142,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 151.13 187.96 0)
+			(at 260.35 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9940,7 +10153,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 187.96 0)
+			(at 260.35 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9951,7 +10164,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 151.13 187.96 0)
+			(at 260.35 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10798,7 +11011,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 151.13 182.88 0)
+		(at 260.35 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10808,7 +11021,7 @@
 		(dnp no)
 		(uuid "723e139d-f654-47b8-b3a2-d7997a576494")
 		(property "Reference" "TP9"
-			(at 149.86 177.8 0)
+			(at 259.08 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10819,7 +11032,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 153.67 180.8479 0)
+			(at 262.89 119.8879 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10831,7 +11044,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
-			(at 156.21 182.88 0)
+			(at 265.43 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10842,7 +11055,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 156.21 182.88 0)
+			(at 265.43 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10853,7 +11066,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 151.13 182.88 0)
+			(at 260.35 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11216,7 +11429,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 146.05 182.88 0)
+		(at 255.27 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11226,7 +11439,7 @@
 		(dnp no)
 		(uuid "80a0a905-f081-4aa0-ac24-a85b4bdc4639")
 		(property "Reference" "TP4"
-			(at 144.78 177.8 0)
+			(at 254 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11237,7 +11450,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 148.59 180.8479 0)
+			(at 257.81 119.8879 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11249,7 +11462,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
-			(at 151.13 182.88 0)
+			(at 260.35 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11260,7 +11473,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 182.88 0)
+			(at 260.35 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11271,7 +11484,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 146.05 182.88 0)
+			(at 255.27 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11295,7 +11508,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:GND")
-		(at 210.82 81.28 0)
+		(at 210.82 86.36 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -11306,7 +11519,7 @@
 		(dnp no)
 		(uuid "858aae19-20a0-4a73-935d-55eb050e493f")
 		(property "Reference" "#PWR023"
-			(at 210.82 87.63 0)
+			(at 210.82 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11317,7 +11530,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 210.82 85.217 0)
+			(at 210.82 90.297 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -11327,7 +11540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 210.82 81.28 0)
+			(at 210.82 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11338,7 +11551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 210.82 81.28 0)
+			(at 210.82 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11349,7 +11562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 210.82 81.28 0)
+			(at 210.82 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11730,6 +11943,98 @@
 			(project "keyboard-interfacing-device"
 				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
 					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RPI_DB:Resistors | Chip | M1005/RP-019A1P-4Z6ZWY")
+		(at 142.24 73.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d53b2fb-30f7-4cd2-aa18-5859d03abb44")
+		(property "Reference" "R12"
+			(at 144.145 71.755 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 143.51 75.565 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 142.24 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Resistors\\Chip\\M1005\\YAGEO_RC0402FR-07.autogen\\datasheets"
+			(at 142.24 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
+			(at 142.24 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Robu SKU" "R135662"
+			(at 142.24 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "28f3a3d9-a659-453a-b0ed-941ca708543b")
+		)
+		(pin "2"
+			(uuid "241e4492-e29c-4728-b8e3-08b3cd13bc26")
+		)
+		(instances
+			(project "keyboard-interfacing-device"
+				(path "/815fc232-0371-461e-ad50-e4edde2aef10"
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -13609,7 +13914,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 155.575 182.88 0)
+		(at 264.795 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13619,7 +13924,7 @@
 		(dnp no)
 		(uuid "f7d5309e-f535-46f6-9436-40f4960f9bb2")
 		(property "Reference" "TP10"
-			(at 154.305 177.8 0)
+			(at 263.525 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13630,7 +13935,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 158.115 180.8479 0)
+			(at 267.335 119.8879 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13642,7 +13947,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
-			(at 160.655 182.88 0)
+			(at 269.875 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13653,7 +13958,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.655 182.88 0)
+			(at 269.875 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13664,7 +13969,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 155.575 182.88 0)
+			(at 264.795 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13770,4 +14075,25 @@
 		)
 	)
 	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "main_template.kicad_wks")
+			(type worksheet)
+			(data |KLUv/WDMC7UWANYfZCEA1TZqxbIGozmDDMXVrJsAhsARVPR63Ibp8DZL/z+hYAJbAFMAXgAP2jzi
+				f/yV+Dmbm302eTfZGzOvsWKhzsqb8+EVWfKKhVrNtqX7+ZF9AgAQKEFvP175pDJUxn9DmxFLqjN+
+				L1vSbgiAQCGbc1rUaZP4frINEQCBj0eUCT3weggBmtmV9geX1KT6R/a/r25V2l4DBdIog+Tt92xp
+				27MlMwZfbG+nPCAWv7bi32/L+Q5JEM5eU/2kHUcMOqXuFe2QtBTzWnlt6u4VRmd/9v5DUW1HjwxU
+				vzdmrOlsS29C2SbapHQroYi/nhd32SghS8kyqh2zug40IuEqlO2SWWgKzmEaUMzdEdXh8tPWaYvM
+				ZqlUONOgE/a9Rc6ZlO2TFmyS5v4H1Km0p0aitf37Pp8WAUDigQKGIa5sXlh2oBWRIaparau6Ra2L
+				Iqx5oG7NLrJBSKRXjljhFBPRJhCJotFpk27bGpUss6oLokW2B8e4DPCK3t8u0KbUHat8bo+O68S/
+				HZ10hrffWk5FYDgJQi6AlKDxTIiIhEQKkhQkzQGgRITkqBvYOwFmByAiozyNS5zcKM/C01AWDnAA
+				BwQaipQSVUIKH4vDE6woWJIKkEre0I0sHRbnMqHDa2ORHehGXHMFr7pgQ/YN/Y8SjVrAwTTKlJeu
+				fSXhYlmFXRIU2wPSGmtH0LGQskOs20zRJNSaoJenSkOqn01UTVpVKdOMRKHiASRsrWcxVFrw7Okn
+				9DWm9Yc5GIZ0wc1nYo8WX1ERVi0l5yXrWWlisIURtT/QJy2H8ANQIxXZLFV1yGCnqJKAxI6WoP4l
+				iA4LnDI3+8N5enISYXwT3IkMFZ/OOHxPcGGLsW3qmQAeq4GWeZTImMhbG9gNcRwo7hFSlam53H+N
+				Pn8AnRzCFz00o0a+ToGbuklcyHf5QqRlAytAOqDU4Rs6Rtcq0rWSRBHxHfTrqpOAjQ9RBQ==|
+			)
+			(checksum "F844B77739179DAC8F6D0DD045C88F4F")
+		)
+	)
 )
