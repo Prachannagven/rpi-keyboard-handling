@@ -6,12 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "RPI Keyboard Interfacing Device")
-		(date "2026-10-08")
-		(rev "v1.2")
+		(date "2026-10-11")
+		(rev "v1.3")
 		(company "Pranav's Personal Projects")
 		(comment 1 "v1.0 - Initial schematic pulled directly from RPI minimal")
 		(comment 2 "v1.1 - Redid schematic to improve neatness and ensure correctness")
 		(comment 3 "v1.2 - Updated button footprint and moved R4 to ensure appropriate pulldown")
+		(comment 4 "v1.3 - Added back in LEDs for basic tests")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -5419,6 +5420,118 @@
 		(color 0 0 0 0)
 		(uuid "f8c0934d-37d7-4bcc-ae55-2d5dbb42ad1e")
 	)
+	(no_connect
+		(at 93.98 152.4)
+		(uuid "036a8538-00db-40d7-8eb8-64ef51fdbbfd")
+	)
+	(no_connect
+		(at 93.98 104.14)
+		(uuid "05708b22-a5d5-40ef-bf30-bbcfc3580478")
+	)
+	(no_connect
+		(at 93.98 93.98)
+		(uuid "0e7c786a-4547-40ae-ba5c-79bd4bfc4386")
+	)
+	(no_connect
+		(at 93.98 132.08)
+		(uuid "0e99957a-951d-409b-b742-4bfbc6adb3d2")
+	)
+	(no_connect
+		(at 93.98 165.1)
+		(uuid "13488cea-4510-4c79-b915-dd605edcc6ef")
+	)
+	(no_connect
+		(at -7.62 33.02)
+		(uuid "18db7786-4827-4238-9f20-158778e32753")
+	)
+	(no_connect
+		(at 93.98 142.24)
+		(uuid "1bfa5034-1c96-4adb-a77d-a56ae804b48c")
+	)
+	(no_connect
+		(at 93.98 106.68)
+		(uuid "1c69f39a-79c5-46b8-9ee8-7e32858f7df9")
+	)
+	(no_connect
+		(at 93.98 144.78)
+		(uuid "1fffb9ac-4a58-4001-b870-40b81c328185")
+	)
+	(no_connect
+		(at 93.98 149.86)
+		(uuid "29dfaec8-bb4a-451b-89e9-4002e744ed9a")
+	)
+	(no_connect
+		(at 93.98 137.16)
+		(uuid "38c4ea71-2766-4ff0-9ae0-b3a2360ab042")
+	)
+	(no_connect
+		(at 93.98 134.62)
+		(uuid "5fcc031a-901b-403e-b809-888665cc8d19")
+	)
+	(no_connect
+		(at 93.98 127)
+		(uuid "6006eb19-9fcc-4372-93f6-401cd0965fd8")
+	)
+	(no_connect
+		(at 93.98 147.32)
+		(uuid "6a1711a1-746a-4218-b3ba-897c8c94a493")
+	)
+	(no_connect
+		(at 93.98 157.48)
+		(uuid "6d97baea-170c-428b-968a-7645e01ed960")
+	)
+	(no_connect
+		(at 93.98 99.06)
+		(uuid "7e5f626b-7537-4d77-b424-232781c23cc2")
+	)
+	(no_connect
+		(at 233.68 96.52)
+		(uuid "7f710e28-bfc4-407e-8dba-a33234a72394")
+	)
+	(no_connect
+		(at 93.98 129.54)
+		(uuid "81aaa39c-7a9d-4139-b520-36e1fc2e24f1")
+	)
+	(no_connect
+		(at 93.98 119.38)
+		(uuid "84c66630-eee7-42cc-9ea6-0091df52e4a9")
+	)
+	(no_connect
+		(at 93.98 88.9)
+		(uuid "a6a12a55-4c37-48d8-805c-ca550c4fc23a")
+	)
+	(no_connect
+		(at 93.98 96.52)
+		(uuid "ab737d22-62be-42c0-8f23-64a19b2b5014")
+	)
+	(no_connect
+		(at 93.98 162.56)
+		(uuid "af2d0d08-9a7a-4e36-a687-c8428a3a00b3")
+	)
+	(no_connect
+		(at 93.98 160.02)
+		(uuid "bf6f5c7e-41b9-4aa9-adec-cf329a8825fd")
+	)
+	(no_connect
+		(at 93.98 116.84)
+		(uuid "c8911cf1-821c-42bd-a257-916a4fb0d3f1")
+	)
+	(no_connect
+		(at 93.98 139.7)
+		(uuid "c99bc615-4615-45f4-9d8e-7d3c950e17d4")
+	)
+	(no_connect
+		(at 93.98 109.22)
+		(uuid "cc6b6b72-3294-4e68-a60c-0838d50d0766")
+	)
+	(no_connect
+		(at 93.98 101.6)
+		(uuid "cc7d1d60-d0ff-4d2c-8c8b-e93d3299d738")
+	)
+	(no_connect
+		(at 93.98 91.44)
+		(uuid "e48c3ea0-0b99-41d6-9fc6-5d7ad86ada7f")
+	)
 	(wire
 		(pts
 			(xy 17.78 45.72) (xy 20.32 45.72)
@@ -10015,9 +10128,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "4b9d871b-8192-4eda-aa78-53ca4e60d770")
 		(property "Reference" "D1"
 			(at 182.245 87.63 0)
@@ -11591,9 +11704,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "86a837ad-b6ae-4067-843d-7e84dd9e9643")
 		(property "Reference" "R11"
 			(at 199.39 74.676 0)
@@ -12487,9 +12600,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "9c68fe25-f42c-4775-915d-fe25e033982d")
 		(property "Reference" "R10"
 			(at 186.69 74.676 0)
@@ -13065,9 +13178,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "b66965f3-e2ad-4ad3-848b-68adffebd863")
 		(property "Reference" "D2"
 			(at 192.405 87.63 0)
