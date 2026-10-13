@@ -1,7 +1,7 @@
 # Pico keyboard passthrough firmware
 
 This is the main RP2040 firmware. A physical keyboard is attached to a PIO USB
-host on GP10/GP11. The Pico presents itself to the laptop as a native USB HID
+host on GP13/GP14. The Pico presents itself to the laptop as a native USB HID
 keyboard, with an additional CDC serial interface for connection messages.
 Core 0 owns the complete passthrough. Core 1 receives observations and records
 them in a reserved flash area; no predictor is implemented yet.
@@ -10,7 +10,7 @@ them in a reserved flash area; no predictor is implemented yet.
 
 ```text
 Physical keyboard
-  -> GP10/GP11 PIO USB -> TinyUSB host (root-hub port 1)
+  -> GP13/GP14 PIO USB -> TinyUSB host (root-hub port 1)
   -> Core 0 HID report callback
        |-> bounded report ring -> native USB HID device -> laptop keyboard input
        |-> press/release/status events -> queue_t -> Core 1 flash log
@@ -48,7 +48,7 @@ control the passthrough, so dropping an analysis event cannot block USB.
 
 ### Trace of one A-key press
 
-1. The keyboard sends USB signaling on D+/D- to GP10/GP11 after the PIO host
+1. The keyboard sends USB signaling on D+/D- to GP13/GP14 after the PIO host
    polls its HID interrupt endpoint. Pico-PIO-USB handles the electrical USB
    signaling. TinyUSB's PIO host controller and HID host layer deliver the
    resulting input report to the application.
@@ -99,7 +99,7 @@ state in one complete report.
 | `src/tusb_config.h` | Enables the TinyUSB PIO host, native device, CDC, and HID classes; sets endpoint and host buffer sizes. |
 | `src/usb_descriptors.c` | Describes the laptop-facing composite USB device: one CDC interface pair plus one boot-keyboard HID interface. |
 | `src/main.c` | Sets the 120 MHz clock, initializes the inter-core queue and flash lockout, launches Core 1, initializes both USB stacks, and services passthrough and CDC status. |
-| `src/usb_host.h`, `src/usb_host.c` | Configure PIO USB on GP10/GP11, handle keyboard enumeration and input reports, compare reports for observation events, and handle physical disconnects. |
+| `src/usb_host.h`, `src/usb_host.c` | Configure PIO USB on GP13/GP14, handle keyboard enumeration and input reports, compare reports for observation events, and handle physical disconnects. |
 | `src/keyboard_bridge.h`, `src/keyboard_bridge.c` | Buffer complete reports for the laptop-facing HID endpoint, send them when TinyUSB is ready, and answer device HID callbacks. |
 | `src/key_events.h`, `src/key_events.c` | Define press, release, connect, and disconnect events and the nonblocking Core 0 to Core 1 `queue_t`. |
 | `src/key_history.h`, `src/key_history.c` | Core 1's 256-press RAM ring for later experiments; this ring is not persistent. |
@@ -112,7 +112,7 @@ state in one complete report.
 | --- | --- | --- |
 | `main()` | 0 | Starts the system and repeatedly calls `usb_host_task()`, `tud_task()`, and `keyboard_bridge_task()`. |
 | `analysis_core1_main()` | 1 | Consumes events, updates RAM history, and stages records for flash. |
-| `usb_host_init()` | 0 | Configures PIO USB with D+ on GP10 and initializes TinyUSB host port 1. |
+| `usb_host_init()` | 0 | Configures PIO USB with D+ on GP13 and initializes TinyUSB host port 1. |
 | `usb_host_task()` | 0 | Calls `tuh_task()`; host callbacks run during this call. |
 | `usb_host_keyboard_connected()` / `usb_host_take_status_change()` | 0 | Let the main loop emit connection messages over CDC. |
 | `keyboard_bridge_receive()` | 0 | Copies a new complete keyboard report into the outgoing ring. |
@@ -149,14 +149,14 @@ ring; that ring is **not** the inter-core queue.
 
 The PIO host is TinyUSB root-hub **port 1**. The native USB HID/CDC device is
 root-hub **port 0**. The native USB pins are part of the Pico's Micro-USB
-connector and are separate from GP10/GP11.
+connector and are separate from GP13/GP14.
 
 ## Hardware wiring
 
 | Keyboard connection | Pico connection |
 | --- | --- |
-| USB D+ | GP10 through a roughly 22–27 Ω series resistor |
-| USB D- | GP11 through a roughly 22–27 Ω series resistor |
+| USB D+ | GP13 through a roughly 22–27 Ω series resistor |
+| USB D- | GP14 through a roughly 22–27 Ω series resistor |
 | USB GND | Pico GND |
 | USB VBUS | Pico VBUS/5 V for an initial low-power keyboard test |
 

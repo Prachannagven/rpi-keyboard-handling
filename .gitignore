@@ -13,3 +13,7 @@ experiments/
 # KiCAD Lock files
 *.kicad*.lck 
 *-backups/
+
+# AI Files
+skills-lock.json
+.agents/

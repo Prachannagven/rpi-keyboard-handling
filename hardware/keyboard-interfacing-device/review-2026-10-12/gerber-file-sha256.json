@@ -1,0 +1,15 @@
+{
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-B_Cu.gbl": "1d716f0d9ec1a8becdb07a90866ed6e53cf8b36d5eff09999e16a3cd10649d3b",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-B_Mask.gbs": "512acc1fdb96c0c2b54cdcbe66c194eb4c0dc6430b7994f8a1ee7d0a61deffa3",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-B_Paste.gbp": "de3e1e54226ac67486b9bfb344221298718fbf0953daddb6c8ae37a1e7bedd39",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-B_Silkscreen.gbo": "40ee28737934ef60ef0739dbd517e27177b1d8e2413ed40aa6c3f0e4110eef70",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-Edge_Cuts.gm1": "d1179cc258fdddc6be015429d12844f9a7b332c337ba07d8a0ecc15b6d829109",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-F_Cu.gtl": "f41063bc35aa7097c15a137a1d2ffecde3c998e2653852b7ce24fb9d632bffb7",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-F_Mask.gts": "b9ddd6d08a037e3df91f969582e092dab5da9d8a3ccdd4996ed9c41774376e13",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-F_Paste.gtp": "92cda9ff62ec0fcc5f25e1b70b82c81d13f9199c1750faa7da322227a632f4a5",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-F_Silkscreen.gto": "4a6bef8a36b50533f07db048b9c7acc255623f7b7020a8c5e0ef6b02a3c5b5d6",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device-job.gbrjob": "4ad3cecad5ed20759bf7fae11dfeaea43f5d48739d8bab753ae3510e1cb69d26",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_gerbers/keyboard-interfacing-device.drl": "680a5a0777f58d2395cde46c9ee5c2fcb872ee7ef68eb0022b0a4b19805dbbdc",
+  "hardware/keyboard-interfacing-device/keyboard-interfacing-device.kicad_pcb": "9078aabd5a07f41e9b5050f55a88535adf7f0ef3cf175d222a43c4a1070866a4",
+  "hardware/keyboard-interfacing-device/outputs/v1.4/v1.4_rpi_keyboard_interfacer_gerbers.zip": "d0eae4c5ba890371a4baa6455753e62807e1d587135eb3860aafedd199c8aea4"
+}

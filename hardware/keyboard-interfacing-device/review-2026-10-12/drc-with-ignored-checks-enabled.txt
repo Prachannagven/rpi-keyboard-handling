@@ -1,0 +1,93 @@
+** Drc report for keyboard-interfacing-device.kicad_pcb **
+** Created on 2026-10-12T19:36:31 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 4 DRC violations **
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; warning
+    @(127.8653 mm, 96.5169 mm): PCB text 'NVPC' on B.Silkscreen
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(123.1500 mm, 96.1000 mm): Footprint SW1
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(124.9878 mm, 92.5169 mm): Footprint NVPC
+[lib_footprint_mismatch]: Footprint 'QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm' does not match copy in library 'Package_DFN_QFN'
+    Local override; warning (excluded)
+    @(125.3125 mm, 80.1000 mm): Footprint U1
+    manually updated silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 22 Footprint errors **
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(127.4000 mm, 86.0302 mm): Footprint C3
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(125.3069 mm, 73.6825 mm): Footprint C4
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(119.8000 mm, 81.1000 mm): Footprint C5
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(130.0000 mm, 78.2500 mm): Footprint C6
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(130.0000 mm, 81.8175 mm): Footprint C7
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(126.3455 mm, 73.6825 mm): Footprint C8
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(126.3500 mm, 86.0302 mm): Footprint C9
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(119.9000 mm, 77.5000 mm): Footprint C10
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(131.5350 mm, 73.6825 mm): Footprint C11
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(129.4614 mm, 73.6825 mm): Footprint C12
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(130.5000 mm, 73.6825 mm): Footprint C13
+[footprint_filters_mismatch]: Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_capc1005x50 RPI_COMPILED:generic_capc1005x50_wide)
+    Local override; warning
+    @(124.0675 mm, 83.2500 mm): Footprint C14
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(119.9000 mm, 76.4000 mm): Footprint R4
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(121.5000 mm, 83.2500 mm): Footprint R5
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(122.8000 mm, 86.0302 mm): Footprint R6
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(123.9000 mm, 86.0302 mm): Footprint R7
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(128.4228 mm, 73.6825 mm): Footprint R8
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(127.3841 mm, 73.6825 mm): Footprint R9
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(119.2800 mm, 93.0000 mm): Footprint R10
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(131.4000 mm, 93.0000 mm): Footprint R11
+[footprint_filters_mismatch]: Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder doesn't match symbol's footprint filters (RPI_COMPILED:generic_resc1005x35)
+    Local override; warning
+    @(125.3000 mm, 86.0302 mm): Footprint R12
+[footprint_filters_mismatch]: pranavs-footprints:Robu_1835443_4_Pin_SPST_Switch doesn't match symbol's footprint filters (SW*MEC*5G*)
+    Local override; warning
+    @(123.1500 mm, 96.1000 mm): Footprint SW1
+
+** Ignored checks **
+    - None
+
+** End of Report **

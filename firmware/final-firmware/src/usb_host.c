@@ -35,15 +35,15 @@ bool usb_host_take_status_change(void) {
 }
 
 /**
-  * @brief  Configure GP10/GP11 as PIO USB host and initialize TinyUSB port 1.
+  * @brief  Configure GP13/GP14 as PIO USB host and initialize TinyUSB port 1.
   * @param  None.
   * @retval None.
   * @note   Uses Pico-PIO-USB defaults for PIO0 and state machines 0, 1, 2.
   */
 void usb_host_init(void) {
-    // PIO0 SM0/1/2; D+=GP10 and D-=GP11. Host is TinyUSB root-hub port 1.
+    // PIO0 SM0/1/2; D+=GP13 and D-=GP14. Host is TinyUSB root-hub port 1.
     pio_usb_configuration_t config = PIO_USB_DEFAULT_CONFIG;
-    config.pin_dp = 10;
+    config.pin_dp = 13;
     tuh_configure(1, TUH_CFGID_RPI_PIO_USB_CONFIGURATION, &config);
     tuh_init(1);
 }

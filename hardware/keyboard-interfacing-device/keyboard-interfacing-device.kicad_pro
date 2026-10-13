@@ -269,7 +269,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v1.3"
+      "sch_revision": "v1.4"
     },
     "layer_pairs": [],
     "layer_presets": [
@@ -876,7 +876,7 @@
         "clearance": 0.1524,
         "name": "1V1",
         "pcb_color": "rgb(255, 255, 0)",
-        "priority": 2,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1524,
         "tuning_profile": "",
@@ -887,7 +887,7 @@
         "clearance": 0.1524,
         "name": "3V3",
         "pcb_color": "rgb(255, 153, 0)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.25,
         "tuning_profile": "",
@@ -900,9 +900,20 @@
         "diff_pair_width": 0.25,
         "name": "BOOT",
         "pcb_color": "rgb(0, 0, 255)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1524,
+        "tuning_profile": "",
+        "via_diameter": 0.654,
+        "via_drill": 0.35
+      },
+      {
+        "clearance": 0.1524,
+        "name": "GND",
+        "pcb_color": "rgb(194, 194, 194)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.524,
+        "track_width": 0.1524,
         "tuning_profile": "",
         "via_diameter": 0.654,
         "via_drill": 0.35
@@ -911,7 +922,7 @@
         "clearance": 0.1524,
         "name": "SPI",
         "pcb_color": "rgb(0, 255, 0)",
-        "priority": 1,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1524,
         "tuning_profile": "",
@@ -924,7 +935,7 @@
         "diff_pair_width": 0.2,
         "name": "USB",
         "pcb_color": "rgb(255, 0, 0)",
-        "priority": 4,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1524,
         "tuning_profile": "",
@@ -969,6 +980,10 @@
       {
         "netclass": "BOOT",
         "pattern": "QSPI_SS"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "GND"
       }
     ]
   },
@@ -976,7 +991,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "../outputs/v1.1/",
+      "plot": "../outputs/v1.4/gerbers/",
       "specctra_dsn": "",
       "vrml": ""
     },

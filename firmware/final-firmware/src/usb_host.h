@@ -3,7 +3,7 @@
 #include <stdbool.h>
 
 /**
-  * @brief  Configure and initialize the GP10/GP11 PIO USB host on Core 0.
+  * @brief  Configure and initialize the GP13/GP14 PIO USB host on Core 0.
   * @param  None.
   * @retval None.
   */

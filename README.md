@@ -10,7 +10,7 @@ The Pico has two separate USB connections in this design:
 
 ```text
 Physical USB keyboard                         Laptop
-  D+/D- -> GP10/GP11 -> PIO USB host -> Core 0 -> native USB HID keyboard
+  D+/D- -> GP13/GP14 -> PIO USB host -> Core 0 -> native USB HID keyboard
                                        |             native USB CDC status
                                        +-> queue_t -> Core 1 observations
 ```

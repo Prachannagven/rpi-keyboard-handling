@@ -6,13 +6,14 @@
 	(paper "A4")
 	(title_block
 		(title "RPI Keyboard Interfacing Device")
-		(date "2026-10-11")
-		(rev "v1.3")
+		(date "2026-10-12")
+		(rev "v1.4")
 		(company "Pranav's Personal Projects")
 		(comment 1 "v1.0 - Initial schematic pulled directly from RPI minimal")
 		(comment 2 "v1.1 - Redid schematic to improve neatness and ensure correctness")
 		(comment 3 "v1.2 - Updated button footprint and moved R4 to ensure appropriate pulldown")
 		(comment 4 "v1.3 - Added back in LEDs for basic tests")
+		(comment 5 "v1.4 - Updated bootsel circuitry so that it is more reliable")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -5307,6 +5308,12 @@
 		(uuid "50c1fa28-5b74-4a7a-b0de-f095fab77254")
 	)
 	(junction
+		(at 238.76 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5ccc6bd4-1f10-47a0-a6b8-3e558275ccc7")
+	)
+	(junction
 		(at 180.34 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5329,6 +5336,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7f5fa776-5ea5-402e-bf7e-524980663ed6")
+	)
+	(junction
+		(at 233.68 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "879a0555-045f-4fb9-9106-7ca5b9f03c56")
 	)
 	(junction
 		(at 55.88 76.2)
@@ -5441,10 +5454,6 @@
 		(uuid "13488cea-4510-4c79-b915-dd605edcc6ef")
 	)
 	(no_connect
-		(at -7.62 33.02)
-		(uuid "18db7786-4827-4238-9f20-158778e32753")
-	)
-	(no_connect
 		(at 93.98 142.24)
 		(uuid "1bfa5034-1c96-4adb-a77d-a56ae804b48c")
 	)
@@ -5483,10 +5492,6 @@
 	(no_connect
 		(at 93.98 99.06)
 		(uuid "7e5f626b-7537-4d77-b424-232781c23cc2")
-	)
-	(no_connect
-		(at 233.68 96.52)
-		(uuid "7f710e28-bfc4-407e-8dba-a33234a72394")
 	)
 	(no_connect
 		(at 93.98 129.54)
@@ -5571,16 +5576,6 @@
 			(type default)
 		)
 		(uuid "0a30011c-099d-437f-a7cb-46bf35e28b00")
-	)
-	(wire
-		(pts
-			(xy 210.82 86.36) (xy 210.82 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ae8c85a-d8da-4b04-9cdd-077802f41bd5")
 	)
 	(wire
 		(pts
@@ -6174,6 +6169,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 73.66) (xy 248.92 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70897691-8158-4edd-8612-319fb781eae8")
+	)
+	(wire
+		(pts
 			(xy 167.64 41.91) (xy 157.48 41.91)
 		)
 		(stroke
@@ -6324,6 +6329,16 @@
 	)
 	(wire
 		(pts
+			(xy 233.68 76.2) (xy 231.14 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8695413a-84c2-4e7f-bbbf-731ab0da6cec")
+	)
+	(wire
+		(pts
 			(xy 33.02 99.06) (xy 33.02 96.52)
 		)
 		(stroke
@@ -6361,6 +6376,16 @@
 			(type default)
 		)
 		(uuid "8b903dab-8fb8-4f8b-9fd2-ce414cae62f4")
+	)
+	(wire
+		(pts
+			(xy 238.76 73.66) (xy 238.76 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c21cf10-fd16-484c-b94a-ecd737dcb355")
 	)
 	(wire
 		(pts
@@ -6784,7 +6809,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 73.66) (xy 248.92 73.66)
+			(xy 231.14 73.66) (xy 233.68 73.66)
 		)
 		(stroke
 			(width 0)
@@ -6924,6 +6949,16 @@
 	)
 	(wire
 		(pts
+			(xy 233.68 73.66) (xy 233.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0a5d4f4-2d2b-4148-85bc-78dff9254ab3")
+	)
+	(wire
+		(pts
 			(xy 58.42 76.2) (xy 55.88 76.2)
 		)
 		(stroke
@@ -6964,7 +6999,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 78.74) (xy 210.82 76.2)
+			(xy 210.82 76.2) (xy 210.82 86.36)
 		)
 		(stroke
 			(width 0)
@@ -7594,17 +7629,17 @@
 	)
 	(global_label "QSPI_SS"
 		(shape input)
-		(at 231.14 76.2 0)
+		(at 238.76 78.74 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "e4a53d1d-9533-4402-b87f-2f2b69039753")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 241.9266 76.2 0)
+			(at 238.76 89.5266 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7612,7 +7647,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -9417,7 +9452,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Resistors | Chip | M1005/RP-019A1P-4Z6ZWY")
-		(at 210.82 81.28 0)
+		(at 236.22 73.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9427,7 +9462,7 @@
 		(dnp no)
 		(uuid "35c75f17-f58f-4ba1-95fc-2a313f47eb17")
 		(property "Reference" "R4"
-			(at 208.915 82.55 90)
+			(at 237.49 75.565 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9438,7 +9473,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 212.725 82.55 90)
+			(at 237.49 71.755 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9449,7 +9484,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 210.82 81.28 0)
+			(at 236.22 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9460,7 +9495,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Resistors\\Chip\\M1005\\YAGEO_RC0402FR-07.autogen\\datasheets"
-			(at 210.82 81.28 0)
+			(at 236.22 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9471,7 +9506,7 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
-			(at 210.82 81.28 0)
+			(at 236.22 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9482,7 +9517,7 @@
 			)
 		)
 		(property "Robu SKU" "R135662"
-			(at 210.82 81.28 0)
+			(at 236.22 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

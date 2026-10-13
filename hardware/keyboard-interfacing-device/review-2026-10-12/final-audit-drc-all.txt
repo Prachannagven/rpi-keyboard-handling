@@ -1,0 +1,25 @@
+** Drc report for keyboard-interfacing-device.kicad_pcb **
+** Created on 2026-10-12T19:36:11 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; warning
+    @(127.8653 mm, 96.5169 mm): PCB text 'NVPC' on B.Silkscreen
+[lib_footprint_mismatch]: Footprint 'QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm' does not match copy in library 'Package_DFN_QFN'
+    Local override; warning (excluded)
+    @(125.3125 mm, 80.1000 mm): Footprint U1
+    manually updated silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

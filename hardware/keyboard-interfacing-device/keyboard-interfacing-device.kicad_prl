@@ -1,7 +1,7 @@
 {
   "board": {
     "active_layer": 0,
-    "active_layer_preset": "Front Only",
+    "active_layer_preset": "Front All",
     "auto_track_width": true,
     "hidden_netclasses": [],
     "hidden_nets": [],
@@ -53,7 +53,7 @@
       "board_outline_area",
       "ly_points"
     ],
-    "visible_layers": "ffffffff_ffffffff_ffffd775_df555771",
+    "visible_layers": "ffffffff_ffffffff_ffffd775_ff555ff5",
     "zone_display_mode": 0
   },
   "git": {
